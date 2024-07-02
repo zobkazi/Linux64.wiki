@@ -20,7 +20,6 @@ sudo chsh -s $(which zsh)
 
 
 ```zsh
-
 # ~/.zshrc for zsh interactive shells
 
 # Enable various zsh options
@@ -80,10 +79,6 @@ configure_prompt() {
     case "$PROMPT_ALTERNATIVE" in
         twoline)
             PROMPT=$'%F{%(#.blue.green)}${VIRTUAL_ENV:+($(basename $VIRTUAL_ENV))}(%B%F{%(#.red.blue)}%n'$prompt_symbol$'%m%b%F{%(#.blue.green)})-[%B%F{reset}%(1~.%-1~/%1~.%1~)%b%F{%(#.blue.green)}]$(git_prompt_info)\n%B%(#.%F{red}#.%F{blue}👉)%b%F{reset} '
-
-            ## right side 
-              # Right-side prompt with exit codes and background processes
-            RPROMPT=$'%(?.. %? %F{red}%B❌%b%F{reset})%(1j. %j %F{yellow}%B✅%b%F{reset}.)'
             ;;
         oneline)
             PROMPT=$'${debian_chroot:+($debian_chroot)}${VIRTUAL_ENV:+($(basename $VIRTUAL_ENV))}%B%F{%(#.red.blue)}%n@%m%b%F{reset}:%B%F{%(#.blue.green)}%~%b%F{reset}$(git_prompt_info)%(#.#.$) '
@@ -98,6 +93,16 @@ NEWLINE_BEFORE_PROMPT=yes
 VIRTUAL_ENV_DISABLE_PROMPT=1
 configure_prompt
 
+# New line before prompt
+precmd() {
+    if [ "$NEWLINE_BEFORE_PROMPT" = yes ]; then
+        if [ -z "$_NEW_LINE_BEFORE_PROMPT" ]; then
+            _NEW_LINE_BEFORE_PROMPT=1
+        else
+            print ""
+        fi
+    fi
+}
 
 # Enable autojump
 [[ -s /usr/share/autojump/autojump.zsh ]] && source /usr/share/autojump/autojump.zsh
@@ -117,6 +122,7 @@ export HISTSIZE=1000
 export SAVEHIST=2000
 export EDITOR=/usr/bin/nvim
 
+
 # Add zsh completions
 fpath=(${ASDF_DIR}/completions $fpath)
 
@@ -125,6 +131,8 @@ if ! pgrep -u "$USER" ssh-agent > /dev/null; then
     eval "$(ssh-agent -s)"
     ssh-add ~/.ssh/id_rsa
 fi
+
+
 
 # enable color support of ls, less and man, and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
@@ -172,5 +180,8 @@ if [ -f /etc/zsh_command_not_found ]; then
 fi
 
 
-
 ```
+
+
+### Zobaidul Kazi
+
